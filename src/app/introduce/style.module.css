@@ -12,7 +12,7 @@
 
 /* 페이지 제목 섹션 */
 .pageHeaderInline {
-  padding: 24px 32px 16px 32px;
+  padding: 34px 32px 16px 46px;
   margin-bottom: 0;
 }
 
@@ -22,10 +22,10 @@
 }
 
 .pageTitle {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #1e293b;
-  margin: 0 0 6px 0;
+  margin: 0 8px 0;
   transition: color 0.3s ease;
   display: flex;
   align-items: center;
@@ -50,7 +50,7 @@
 .pageDescription {
   font-size: 0.875rem;
   color: #64748b;
-  margin: 0;
+  margin: 0 8px 0;
   transition: color 0.3s ease;
 }
 

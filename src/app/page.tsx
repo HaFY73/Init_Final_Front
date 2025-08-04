@@ -253,17 +253,17 @@ export default function Home() {
                         </motion.div>
 
                         <motion.div
-                            className="relative h-[400px] rounded-xl overflow-hidden shadow-xl"
+                            className="relative w-full h-auto rounded-xl overflow-hidden shadow-xl"
                             initial={{ opacity: 0, x: 50 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.8 }}
                             viewport={{ once: false }}
                         >
-                            <div className="w-full h-full bg-gradient-to-br flex items-center justify-center">
-                                <div className="text-center">
-                                    <img src={"/intro.png"} alt={"introduce image"}/>
-                                </div>
-                            </div>
+                            <img
+                                src={"/intro.png"}
+                                alt={"introduce image"}
+                                className="w-full h-auto object-contain"
+                            />
 
                             <motion.div
                                 className="absolute bottom-6 left-6 right-6 text-white"

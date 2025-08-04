@@ -29,7 +29,7 @@ export default function LoginForm({ onFlip }: LoginFormProps) {
         setIsLoading(true)
 
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/login`, {
+            const res = await fetch(`http://localhost:8080/api/login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData)

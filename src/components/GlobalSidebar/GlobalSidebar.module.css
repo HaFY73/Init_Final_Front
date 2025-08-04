@@ -236,6 +236,99 @@
 }
 
 /* ================================================================
+   Sub Menu (커뮤니티 서브메뉴)
+   ================================================================ */
+.subMenuList {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 36px; /* 메인 메뉴 아이콘만큼 들여쓰기 */
+}
+
+.subMenuItem {
+  position: relative;
+}
+
+.subMenuLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #9ca3af;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.subMenuLink:hover {
+  background: #f1f5f9;
+  color: #64748b;
+  transform: translateX(2px);
+}
+
+.subMenuLink.subActive {
+  background: #ddd6fe;
+  color: #7c3aed;
+  font-weight: 500;
+  border-left: 2px solid #7c3aed;
+  margin-left: -2px;
+}
+
+.sidebar.dark .subMenuLink {
+  color: #6b7280;
+}
+
+.sidebar.dark .subMenuLink:hover {
+  background: #374151;
+  color: #d1d5db;
+}
+
+.sidebar.dark .subMenuLink.subActive {
+  background: #4c1d95;
+  color: #c4b5fd;
+  border-left-color: #c4b5fd;
+}
+
+.subMenuIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.subMenuLink:hover .subMenuIcon {
+  transform: scale(1.05);
+}
+
+.subMenuLabel {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-weight: 400;
+}
+
+.subActiveIndicator {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: #7c3aed;
+  border-radius: 50%;
+}
+
+.sidebar.dark .subActiveIndicator {
+  background: #c4b5fd;
+}
+
+/* ================================================================
    User Profile
    ================================================================ */
 .userProfile {
@@ -485,6 +578,25 @@
   .menuIcon {
     width: 18px;
     height: 18px;
+  }
+
+  /* 🔥 모바일에서 서브메뉴 스타일 조정 */
+  .subMenuList {
+    padding-left: 28px; /* 모바일에서는 조금 덜 들여쓰기 */
+  }
+
+  .subMenuLink {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .subMenuIcon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .subMenuLabel {
+    font-size: 13px;
   }
 
   /* 사용자 프로필 영역 조정 */

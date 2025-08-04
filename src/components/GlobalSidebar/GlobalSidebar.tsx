@@ -14,7 +14,13 @@ import {
   Sun,
   Moon,
   Menu,
-  X
+  X,
+/*  // 🔥 커뮤니티 서브메뉴 아이콘 추가
+  Rss,
+  Bookmark,
+  MessageCircle,
+  UserCheck,
+  Edit3*/
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import styles from './GlobalSidebar.module.css';
@@ -25,6 +31,14 @@ interface MenuItem {
   icon: React.ComponentType<{ className?: string }>;
   href: string;
 }
+
+/*// 🔥 커뮤니티 서브메뉴 인터페이스 추가
+interface CommunitySubMenuItem {
+  id: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  href: string;
+}*/
 
 interface UserProfile {
   name: string;
@@ -54,6 +68,23 @@ export default function GlobalSidebar() {
     },
     { id: 'community', label: '커뮤니티', icon: Users, href: '/community' },
   ];
+
+/*  // 🔥 커뮤니티 서브메뉴 정의
+  const communitySubMenuItems: CommunitySubMenuItem[] = [
+    { id: 'feed', label: '피드', icon: Rss, href: '/community/feed' },
+    { id: 'write', label: '글쓰기', icon: Edit3, href: '/community/write' },
+    { id: 'bookmark', label: '저장한 글', icon: Bookmark, href: '/community/bookmark' },
+    { id: 'reply', label: '내 댓글', icon: MessageCircle, href: '/community/reply' },
+    { id: 'follow', label: '팔로우', icon: UserCheck, href: '/community/follow' },
+  ];*/
+
+  // 🔥 커뮤니티 관련 페이지 체크 함수
+  const isCommunityPage = (path: string) => {
+    return path.startsWith('/community');
+  };
+
+  // 🔥 현재 페이지가 커뮤니티 관련인지 확인
+  const isCurrentlyCommunityPage = isCommunityPage(pathname);
 
   // 화면 크기 체크
   useEffect(() => {
@@ -248,7 +279,7 @@ export default function GlobalSidebar() {
             </div>
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#356ae4] mx-auto mb-4"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#6366f1] mx-auto mb-4"></div>
                 <p className="text-gray-600">사용자 정보 로딩 중...</p>
               </div>
             </div>
@@ -307,7 +338,20 @@ export default function GlobalSidebar() {
           <nav className={styles.nav}>
             <ul className={styles.menuList}>
               {menuItems.map((item) => {
-                const isActive = pathname === item.href;
+                // 🔥 수정된 활성화 로직
+                let isActive = false;
+                
+                if (item.id === 'community') {
+                  // 커뮤니티 메뉴는 모든 커뮤니티 관련 페이지에서 활성화
+                  isActive = isCurrentlyCommunityPage;
+                } else if (item.id === 'calendar') {
+                  // 캘린더 메뉴는 job-calendar로 시작하는 모든 페이지에서 활성화
+                  isActive = pathname.startsWith('/job-calendar');
+                } else {
+                  // 다른 메뉴들은 정확한 경로 매칭
+                  isActive = pathname === item.href;
+                }
+
                 const Icon = item.icon;
                 return (
                     <li key={item.id} className={styles.menuItem}>
@@ -316,6 +360,30 @@ export default function GlobalSidebar() {
                         <span className={styles.menuLabel}>{item.label}</span>
                         {isActive && <div className={styles.activeIndicator} />}
                       </Link>
+
+                      {/* 🔥 커뮤니티 서브메뉴 추가 */}
+                      {/*{item.id === 'community' && isCurrentlyCommunityPage && (
+                        <ul className={styles.subMenuList}>
+                          {communitySubMenuItems.map((subItem) => {
+                            const isSubActive = pathname === subItem.href || 
+                              (subItem.href === '/community/feed' && pathname === '/community');
+                            const SubIcon = subItem.icon;
+                            
+                            return (
+                              <li key={subItem.id} className={styles.subMenuItem}>
+                                <Link 
+                                  href={subItem.href} 
+                                  className={`${styles.subMenuLink} ${isSubActive ? styles.subActive : ''}`}
+                                >
+                                  <SubIcon className={styles.subMenuIcon} />
+                                  <span className={styles.subMenuLabel}>{subItem.label}</span>
+                                  {isSubActive && <div className={styles.subActiveIndicator} />}
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}*/}
                     </li>
                 );
               })}

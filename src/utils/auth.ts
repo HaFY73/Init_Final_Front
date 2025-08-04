@@ -92,3 +92,15 @@ export const performLogout = () => {
         window.history.replaceState(null, '', '/login');
     }
 };
+
+//커뮤니티 로그인 세션 - 실제 로그인된 사용자만 사용
+export const getCurrentUserId = (): number | null => {
+    if (typeof window !== "undefined") {
+        const stored = localStorage.getItem("userId");
+        if (stored && stored !== 'null' && stored !== 'undefined') {
+            const parsedId = parseInt(stored, 10);
+            return isNaN(parsedId) ? null : parsedId;
+        }
+    }
+    return null;
+};

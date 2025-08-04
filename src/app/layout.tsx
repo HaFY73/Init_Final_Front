@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import './globals.css';
+import {ProfileDialogProvider} from "@/contexts/ProfileDialogContext";
 
 // 🔥 동적 임포트로 클라이언트 전용 컴포넌트들 로드
 const GlobalSidebar = dynamic(() => import('@/components/GlobalSidebar'), {
@@ -28,7 +29,7 @@ const AuthenticatedLayout = dynamic(() => import('@/components/AuthenticatedLayo
     loading: () => (
         <div className="flex items-center justify-center min-h-screen">
             <div className="text-center">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#356ae4] mx-auto mb-4"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#6366f1] mx-auto mb-4"></div>
                 <p className="text-gray-600">로딩 중...</p>
             </div>
         </div>
@@ -88,12 +89,14 @@ export default function RootLayout({
             </head>
             <body>
             <OrientationLock />  {/* 🔥 모든 페이지에 OrientationLock 추가 */}
-            <div className="app-layout">
-                <main className="main-content-full">
-                    {children}
-                </main>
-                <ScrollToTop />
-            </div>
+            <ProfileDialogProvider>
+                <div className="app-layout">
+                    <main className="main-content-full">
+                        {children}
+                    </main>
+                    <ScrollToTop />
+                </div>
+            </ProfileDialogProvider>
             </body>
             </html>
         )
@@ -108,10 +111,12 @@ export default function RootLayout({
             <meta name="generator" content="v0.dev" />
         </head>
         <body>
-        <OrientationLock />  {/* 🔥 보호된 페이지에도 OrientationLock 추가 */}
-        <AuthenticatedLayout pathname={pathname}>
-            {children}
-        </AuthenticatedLayout>
+        <ProfileDialogProvider>
+            <OrientationLock />  {/* 🔥 보호된 페이지에도 OrientationLock 추가 */}
+            <AuthenticatedLayout pathname={pathname}>
+                {children}
+            </AuthenticatedLayout>
+        </ProfileDialogProvider>
         </body>
         </html>
     );

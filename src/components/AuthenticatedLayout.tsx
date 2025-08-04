@@ -1,7 +1,7 @@
 // components/AuthenticatedLayout.tsx
 "use client"
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import {useEffect, useState} from 'react'
+import {useRouter} from 'next/navigation'
 import dynamic from 'next/dynamic'
 
 // 동적 임포트로 클라이언트 전용 컴포넌트들 로드
@@ -20,7 +20,7 @@ interface AuthenticatedLayoutProps {
     pathname: string;
 }
 
-export default function AuthenticatedLayout({ children, pathname }: AuthenticatedLayoutProps) {
+export default function AuthenticatedLayout({children, pathname}: AuthenticatedLayoutProps) {
     const router = useRouter()
     const [isAuthenticated, setIsAuthenticated] = useState(false)
     const [userRole, setUserRole] = useState<string | null>(null)
@@ -91,13 +91,13 @@ export default function AuthenticatedLayout({ children, pathname }: Authenticate
                 setUserRole(role)
                 setIsCheckingAuth(false)
 
-                return { isAuth, role }
+                return {isAuth, role}
             } catch (error) {
                 console.error('❌ Auth check error:', error)
                 setIsAuthenticated(false)
                 setUserRole(null)
                 setIsCheckingAuth(false)
-                return { isAuth: false, role: null }
+                return {isAuth: false, role: null}
             }
         }
 
@@ -192,7 +192,8 @@ export default function AuthenticatedLayout({ children, pathname }: Authenticate
                 <main className="main-content-full">
                     <div className="flex items-center justify-center min-h-screen">
                         <div className="text-center">
-                            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#356ae4] mx-auto mb-4"></div>
+                            <div
+                                className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#356ae4] mx-auto mb-4"></div>
                             <p className="text-gray-600">
                                 {isCheckingAuth ? '인증 확인 중...' : '페이지 이동 중...'}
                             </p>
@@ -209,11 +210,11 @@ export default function AuthenticatedLayout({ children, pathname }: Authenticate
 
     return (
         <div className="app-layout">
-            {showSidebar && <GlobalSidebar />}
+            {showSidebar && <GlobalSidebar/>}
             <main className={showSidebar ? "main-content" : "main-content-full"}>
                 {children}
             </main>
-            {showSidebar && <ScrollToTop />}
+            {showSidebar && <ScrollToTop/>}
         </div>
     )
 }
